@@ -1,0 +1,24 @@
+name: pack
+on:
+  workflow_dispatch:
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '10.0.0'
+      - name: Match the publishing npm (6.1.0)
+        run: npm install -g npm@6.1.0
+      - name: Pack
+        run: |
+          mkdir -p dist
+          npm pack
+          mv merge-deep-*.tgz dist/
+          tar -tzf dist/merge-deep-*.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merge-deep-tgz
+          path: dist/merge-deep-*.tgz
